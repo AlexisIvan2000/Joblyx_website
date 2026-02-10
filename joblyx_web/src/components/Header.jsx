@@ -4,7 +4,7 @@ export function Header() {
   return (
     <header className="header">
       <div className="logo_content">
-        <img src="/jobyx_logo.png" alt="Logo" className="logo" />
+        <img src="/assets/images/joblyx_logo.png" alt="Logo" className="logo" />
         <h1 className="app_name">Joblyx</h1>
       </div>
       <nav className="nav_links">

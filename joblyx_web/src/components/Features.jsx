@@ -1,6 +1,24 @@
 import React from "react";
+import { useScrollAnimation } from "../hooks/useScrollAnimation";
+
+function FeatureCard({ feature, index }) {
+  const ref = useScrollAnimation("fade-up", index * 150);
+
+  return (
+    <div ref={ref} className="feature_card animate-on-scroll">
+      <div className="feature_icon">
+        <img src={`/assets/images/${feature.icon}`} alt={feature.title} />
+      </div>
+      <h3>{feature.title}</h3>
+      <p>{feature.description}</p>
+      <span className="feature_tech_tag">{feature.tech}</span>
+    </div>
+  );
+}
 
 export function Features() {
+  const titleRef = useScrollAnimation("fade-up", 0);
+
   const features = [
     {
       title: "Extraction des compétences en demandes",
@@ -9,16 +27,13 @@ export function Features() {
       icon: "skills.svg",
       tech: "SpaCy / Python",
     },
-
     {
       title: "Audit de CV intelligent",
       description:
-        "Notre moteur utilise l'IA pour analyser votre CV par rapport à l'offre d'emploi fournie.\
-        Des conseils concrets vous sont ensuite fournis pour optimiser votre CV afin qu'il soit mieux référencé par les ATS et retienne l'attention des recruteurs.",
+        "Notre moteur utilise l'IA pour analyser votre CV par rapport à l'offre d'emploi fournie. Des conseils concrets vous sont ensuite fournis pour optimiser votre CV afin qu'il soit mieux référencé par les ATS et retienne l'attention des recruteurs.",
       icon: "audit_cv.svg",
       tech: "GenAI (OpenAI) / Prompts engineering",
     },
-
     {
       title: "Aide à la préparation d'entretien",
       description:
@@ -27,18 +42,16 @@ export function Features() {
       tech: "GenAI (OpenAI) / Prompts engineering",
     },
   ];
+
   return (
     <section id="Features" className="features_section">
       <div className="container">
-        <h2 className="section_title">Fonctionnalités</h2>
+        <h2 ref={titleRef} className="section_title animate-on-scroll">
+          Fonctionnalités
+        </h2>
         <div className="features_grid">
           {features.map((feature, index) => (
-            <div key={index} className="feature_card">
-              <div className="feature_icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-              <span className="feature_tech_tag">{feature.tech}</span>
-            </div>
+            <FeatureCard key={index} feature={feature} index={index} />
           ))}
         </div>
       </div>
