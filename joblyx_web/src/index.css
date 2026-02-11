@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 *,
 *::before,
 *::after {
@@ -7,24 +9,29 @@
 }
 
 :root {
-  --color-teal: #009688;
-  --color-teal-dark: #00796b;
-  --color-teal-light: #e0f2f1;
-  --color-card-bg: #e8eeec;
-  --color-black: #111111;
-  --color-text: #1a1a1a;
-  --color-text-light: #555555;
-  --color-white: #ffffff;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f4f8f7;
-  --color-border: #d5dfdc;
-  --radius-card: 16px;
-  --radius-pill: 50px;
+  --teal: #009688;
+  --teal-dark: #00796b;
+  --teal-darker: #004d40;
+  --teal-light: #e0f2f1;
+  --teal-glow: rgba(0, 150, 136, 0.3);
+  --black: #0a0a0a;
+  --grey-900: #1a1a1a;
+  --grey-700: #444444;
+  --grey-500: #777777;
+  --grey-200: #e8eeec;
+  --grey-100: #f4f8f7;
+  --white: #ffffff;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 100px;
 
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  color: var(--grey-900);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
@@ -34,69 +41,94 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
 }
 
 a {
-  color: var(--color-teal);
+  color: inherit;
   text-decoration: none;
-}
-
-a:hover {
-  color: var(--color-teal-dark);
 }
 
 img {
   max-width: 100%;
   height: auto;
+  display: block;
 }
 
 h1, h2, h3 {
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+/* ===== SHARED ===== */
+.text--teal {
+  color: var(--teal);
+}
+
+.section__badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-light);
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.section__badge--light {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.section__title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.section__subtitle {
+  font-size: 1.1rem;
+  color: var(--grey-500);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
 }
 
 /* ===== ANIMATIONS ===== */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes orbMove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(30px, -20px) scale(1.05); }
+  66%      { transform: translate(-20px, 15px) scale(0.95); }
 }
 
 .animate-on-scroll {
@@ -104,23 +136,12 @@ h1, h2, h3 {
 }
 
 .animate-on-scroll.visible {
-  animation-duration: 0.7s;
+  animation-duration: 0.8s;
   animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.animate-on-scroll.visible.fade-up {
-  animation-name: fadeInUp;
-}
-
-.animate-on-scroll.visible.fade-left {
-  animation-name: fadeInLeft;
-}
-
-.animate-on-scroll.visible.fade-right {
-  animation-name: fadeInRight;
-}
-
-.animate-on-scroll.visible.scale-in {
-  animation-name: scaleIn;
-}
+.animate-on-scroll.visible.fade-up    { animation-name: fadeInUp; }
+.animate-on-scroll.visible.fade-left  { animation-name: fadeInLeft; }
+.animate-on-scroll.visible.fade-right { animation-name: fadeInRight; }
+.animate-on-scroll.visible.scale-in   { animation-name: scaleIn; }
