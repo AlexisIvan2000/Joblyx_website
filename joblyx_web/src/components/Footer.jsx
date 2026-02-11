@@ -19,7 +19,7 @@ export function Footer() {
         </p>
         <div className="footer__right">
           <h3>Contacts</h3>
-          <p>Email : support@joblyx.com</p>
+          <p>Email : <strong>support@joblyx.com</strong></p>
           <h3>Suivez nous</h3>
           <a href="https://www.linkedin.com/company/joblyx/" target="_blank" rel="noopener noreferrer">
             <img

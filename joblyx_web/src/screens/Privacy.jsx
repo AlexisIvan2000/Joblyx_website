@@ -61,7 +61,7 @@ export function Privacy() {
               directement :
             </p>
             <ul className="terms__list">
-              <li>Informations de profil (nom, prénom, email)</li>
+              <li>Informations de profil (nom, prénom, email, photo de profil)</li>
               <li>Documents téléchargés (CV au format PDF)</li>
               <li>Données d'analyse générées par nos outils</li>
             </ul>
@@ -115,7 +115,7 @@ export function Privacy() {
             Conformément aux lois en vigueur, vous disposez d'un droit d'accès,
             de rectification et de suppression de vos données. Vous pouvez
             supprimer votre compte et toutes les données associées directement
-            depuis les paramètres de l'application.
+            depuis l'application.
           </PrivacyCard>
         </div>
       </main>
