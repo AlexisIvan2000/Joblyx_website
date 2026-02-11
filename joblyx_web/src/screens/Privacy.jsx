@@ -62,7 +62,7 @@ export function Privacy() {
             </p>
             <ul className="terms__list">
               <li>Informations de profil (nom, prénom, email)</li>
-              <li>Documents téléchargés (CV au format PDF ou texte)</li>
+              <li>Documents téléchargés (CV au format PDF)</li>
               <li>Données d'analyse générées par nos outils</li>
             </ul>
           </PrivacyCard>
@@ -77,7 +77,7 @@ export function Privacy() {
               </svg>
             }
           >
-            Pour l'analyse des compétences (via SpaCy) et le coaching (via IA),
+            Pour l'analyse des compétences et les suggestions personnalisées,
             vos données sont transmises via des protocoles sécurisés.{" "}
             <strong>
               Vos documents ne sont jamais utilisés pour entraîner des modèles
@@ -96,10 +96,9 @@ export function Privacy() {
               </svg>
             }
           >
-            Vos données sont hébergées sur des serveurs sécurisés (Supabase).
-            Nous utilisons des politiques de sécurité strictes (Row Level
-            Security) pour garantir que vous seul avez accès à vos documents et
-            à votre historique.
+            Vos données sont hébergées sur des serveurs sécurisés. Nous
+            utilisons des politiques de sécurité strictes pour garantir que
+            vous seul avez accès à vos documents et à votre historique.
           </PrivacyCard>
 
           <PrivacyCard

@@ -7,10 +7,10 @@ export function Footer() {
       <div className="footer__inner">
         <div className="footer__left">
           <h3>Documentation</h3>
-          <Link to="/terms" className="footer__link">
+          <Link to="/conditions-utilisation" className="footer__link">
             Conditions générales d'utilisation (CGU)
           </Link>
-          <Link to="/privacy" className="footer__link">
+          <Link to="/politiques-confidentialité" className="footer__link">
             Politique de confidentialité
           </Link>
         </div>

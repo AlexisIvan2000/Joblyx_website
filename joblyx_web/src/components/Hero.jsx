@@ -18,20 +18,20 @@ export function Hero() {
 
       <div className="hero__content">
         <div className="hero__text">
-          <span className="hero__badge">Propulsé par l'IA</span>
+          <span className="hero__badge">Disponible sur Android</span>
           <h1 className="hero__title">
-            Votre coach de carrière
-            <span className="hero__title--highlight"> intelligent</span>
+            Votre assistant de
+            <span className="hero__title--highlight"> recherche d'emploi</span>
           </h1>
           <p className="hero__subtitle">
-            Joblyx analyse le marché, identifie vos skill gaps et vous prépare
-            à décrocher le poste idéal grâce au NLP et à l'IA générative.
+            Joblyx vous aide à analyser le marché du travail, optimiser votre
+            CV et préparer vos entretiens grâce à l'intelligence artificielle.
           </p>
           <div className="hero__actions">
-            <a href="#Download" className="hero__cta">
+            <a href="#telecharger" className="hero__cta">
               Télécharger gratuitement
             </a>
-            <a href="#Features" className="hero__cta hero__cta--outline">
+            <a href="#fonctionnalites" className="hero__cta hero__cta--outline">
               Découvrir
             </a>
           </div>

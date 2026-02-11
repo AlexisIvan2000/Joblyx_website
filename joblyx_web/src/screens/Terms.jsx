@@ -93,9 +93,9 @@ export function Terms() {
               </svg>
             }
           >
-            Joblyx propose des outils d'analyse de CV basés sur la technologie
-            SpaCy et l'intelligence artificielle générative pour aider les
-            candidats dans leur préparation professionnelle.
+            Joblyx propose des outils d'analyse du marché du travail, de
+            suggestions pour votre CV et de préparation d'entretien basés sur
+            l'intelligence artificielle.
           </TermsCard>
 
           <TermsCard
@@ -148,9 +148,9 @@ export function Terms() {
             }
           >
             L'utilisation de vos données est régie par notre Politique de
-            Confidentialité. Vos CVs sont stockés de manière sécurisée via
-            Supabase et ne sont jamais vendus à des tiers.Vous pouvez à tout
-            moment supprimer vos données via votre compte d'utilisateur.
+            Confidentialité. Vos CV sont stockés de manière sécurisée et ne
+            sont jamais vendus à des tiers. Vous pouvez à tout moment
+            supprimer vos données depuis les paramètres de votre compte.
           </TermsCard>
         </div>
       </main>

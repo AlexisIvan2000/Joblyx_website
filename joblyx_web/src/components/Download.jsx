@@ -6,7 +6,7 @@ export function Download() {
   const buttonRef = useScrollAnimation("scale-in", 200);
 
   return (
-    <section id="Download" className="download">
+    <section id="telecharger" className="download">
       <div className="download__bg">
         <div className="download__orb download__orb--1" />
         <div className="download__orb download__orb--2" />
@@ -20,8 +20,7 @@ export function Download() {
             Prêt à nous rejoindre ?
           </h2>
           <p className="download__subtitle">
-            Gratuit sur Android. Commencez votre transformation professionnelle
-            dès aujourd'hui.
+            Gratuit sur Android. Disponible en français et en anglais.
           </p>
         </div>
         <div ref={buttonRef} className="download__actions animate-on-scroll">

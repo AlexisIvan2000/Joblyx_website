@@ -7,18 +7,18 @@ export function About() {
   const card2Ref = useScrollAnimation("fade-up", 300);
 
   return (
-    <section id="About" className="about">
+    <section id="a-propos" className="about">
       <div className="about__container">
         <div ref={sectionRef} className="about__header animate-on-scroll">
           <span className="section__badge">À propos</span>
           <h2 className="section__title">
-            La rigueur scientifique au service de votre
-            <span className="text--teal"> carrière</span>
+            Un outil conçu pour votre
+            <span className="text--teal"> recherche d'emploi</span>
           </h2>
           <p className="section__subtitle">
-            Joblyx comble le fossé entre votre profil et les attentes du marché
-            grâce à une approche <strong>hybride unique</strong> combinant NLP
-            et IA générative.
+            Joblyx vous aide à identifier les compétences recherchées sur le
+            marché et à adapter votre profil grâce à des{" "}
+            <strong>suggestions personnalisées</strong>.
           </p>
         </div>
 
@@ -35,8 +35,8 @@ export function About() {
             <div>
               <h3 className="about__card-title">Fiabilité</h3>
               <p className="about__card-text">
-                Une architecture robuste validée par des tests unitaires et
-                une extraction de compétences via <strong>SpaCy</strong>.
+                Une application stable et performante, conçue pour vous
+                fournir des analyses pertinentes à chaque utilisation.
               </p>
             </div>
           </div>
@@ -53,8 +53,8 @@ export function About() {
             <div>
               <h3 className="about__card-title">Sécurité</h3>
               <p className="about__card-text">
-                Vos données sont protégées par des politiques de sécurité
-                (RLS) strictes sur Supabase.
+                Vos données personnelles et vos documents sont protégés
+                par des politiques de sécurité strictes.
               </p>
             </div>
           </div>

@@ -22,36 +22,36 @@ export function Features() {
 
   const features = [
     {
-      title: "Extraction des compétences",
+      title: "Analyse du marché",
       description:
-        "SpaCy et son PhraseMatcher réalisent une extraction chirurgicale des compétences. Identifiez vos Skill Gaps avec des données factuelles.",
+        "Entrez un titre de poste et une ville au Canada. Joblyx identifie les compétences les plus demandées à partir des offres d'emploi récentes.",
       icon: "skills.svg",
-      tech: "SpaCy / Python",
+      tech: "Marché du travail",
     },
     {
-      title: "Audit de CV intelligent",
+      title: "Suggestions pour votre CV",
       description:
-        "L'IA analyse votre CV par rapport à l'offre d'emploi et vous donne des conseils concrets pour passer les ATS et séduire les recruteurs.",
+        "Téléchargez votre CV et collez une offre d'emploi. L'IA vous propose des pistes d'amélioration adaptées au poste visé.",
       icon: "audit_cv.svg",
-      tech: "GenAI / Prompt Engineering",
+      tech: "Optimisation CV",
     },
     {
       title: "Préparation d'entretien",
       description:
-        "Questions probables, réponses suggérées et conseils stratégiques générés à partir de votre CV et de l'offre ciblée.",
+        "Recevez des questions probables, des réponses suggérées et des conseils personnalisés basés sur votre profil et l'offre ciblée.",
       icon: "interview.svg",
-      tech: "GenAI / Prompt Engineering",
+      tech: "Coaching IA",
     },
   ];
 
   return (
-    <section id="Features" className="features">
+    <section id="fonctionnalites" className="features">
       <div className="features__container">
         <div ref={headerRef} className="features__header animate-on-scroll">
           <span className="section__badge">Fonctionnalités</span>
           <h2 className="section__title">
-            Tout ce qu'il faut pour
-            <span className="text--teal"> décrocher le poste</span>
+            Des outils pour
+            <span className="text--teal"> chaque étape</span>
           </h2>
         </div>
         <div className="features__grid">

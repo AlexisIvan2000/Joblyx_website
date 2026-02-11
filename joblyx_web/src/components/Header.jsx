@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 export function Header() {
@@ -12,11 +12,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   // On non-home pages, always show scrolled (white) header
   const showScrolled = scrolled || !isHome;
@@ -54,21 +49,21 @@ export function Header() {
             aria-label="Navigation principale"
           >
             <a
-              href={sectionHref("About")}
+              href={sectionHref("a-propos")}
               className="nav_link"
               onClick={() => setMenuOpen(false)}
             >
               À propos
             </a>
             <a
-              href={sectionHref("Features")}
+              href={sectionHref("fonctionnalites")}
               className="nav_link"
               onClick={() => setMenuOpen(false)}
             >
               Fonctionnalités
             </a>
             <a
-              href={sectionHref("Download")}
+              href={sectionHref("telecharger")}
               className="nav_link nav_link--cta"
               onClick={() => setMenuOpen(false)}
             >
