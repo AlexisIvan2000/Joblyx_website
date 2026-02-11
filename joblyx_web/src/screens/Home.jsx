@@ -10,10 +10,12 @@ export function Home() {
   return (
     <div className="home">
       <Header />
-      <Hero />
-      <About />
-      <Features />
-      <Download />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Features />
+        <Download />
+      </main>
       <Footer />
     </div>
   );

@@ -17,7 +17,7 @@ export function Download() {
             Disponible maintenant
           </span>
           <h2 className="download__title">
-            Prêt à booster votre carrière ?
+            Prêt à nous rejoindre ?
           </h2>
           <p className="download__subtitle">
             Gratuit sur Android. Commencez votre transformation professionnelle
