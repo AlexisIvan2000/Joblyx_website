@@ -24,8 +24,6 @@ dist-ssr
 *.sw?
 
 node_modules/
-package-lock.json
-package.json
 vscode/
 dist/
 dist-ssr/
