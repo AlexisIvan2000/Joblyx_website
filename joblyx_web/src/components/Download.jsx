@@ -13,12 +13,8 @@ export function Download() {
       </div>
       <div className="download__container">
         <div ref={contentRef} className="download__content animate-on-scroll">
-          <span className="section__badge">
-            Disponible maintenant
-          </span>
-          <h2 className="download__title">
-            Prêt à nous rejoindre ?
-          </h2>
+          <span className="section__badge">Disponible maintenant</span>
+          <h2 className="download__title">Prêt à nous rejoindre ?</h2>
           <p className="download__subtitle">
             Gratuit sur Android. Disponible en français et en anglais.
           </p>
