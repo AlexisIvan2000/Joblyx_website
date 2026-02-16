@@ -41,7 +41,7 @@ export function Hero() {
           <div className="hero__phone">
             <div className="hero__phone-camera" />
             <img
-              src="/assets/whatsapp/WhatsApp Image 2026-02-10 at 7.14.36 PM (1).jpeg"
+              src="/assets/whatsapp/WhatsApp_Image.jpeg"
               alt="Joblyx App"
               className="hero__phone-screen"
             />
