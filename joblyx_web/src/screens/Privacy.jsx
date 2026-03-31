@@ -1,4 +1,5 @@
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useLanguage } from "../i18n/useLanguage";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 
@@ -24,31 +25,27 @@ function PrivacyCard({ number, title, children, highlight, icon, delay }) {
 }
 
 export function Privacy() {
+  const { t } = useLanguage();
+
   return (
     <>
     <Header />
     <div className="terms" id="main-content">
-      {/* Page title */}
       <header className="terms__top">
         <div className="terms__top-inner">
           <div className="terms__top-text">
-            <span className="section__badge">Documentation</span>
-            <h1 className="terms__top-title">
-              Politique de confidentialité
-            </h1>
-            <p className="terms__top-date">
-              Dernière mise à jour — Février 2026
-            </p>
+            <span className="section__badge">{t.termsBadge}</span>
+            <h1 className="terms__top-title">{t.privacyTitle}</h1>
+            <p className="terms__top-date">{t.privacyDate}</p>
           </div>
         </div>
       </header>
 
-      {/* Content */}
       <main className="terms__main">
         <div className="terms__grid">
           <PrivacyCard
             number="01"
-            title="Collecte des données"
+            title={t.privacyCard1Title}
             delay={0}
             icon={
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -56,20 +53,17 @@ export function Privacy() {
               </svg>
             }
           >
-            <p>
-              Nous collectons les informations que vous nous fournissez
-              directement :
-            </p>
+            <p>{t.privacyCard1Intro}</p>
             <ul className="terms__list">
-              <li>Informations de profil (nom, prénom, email, photo de profil)</li>
-              <li>Documents téléchargés (CV au format PDF)</li>
-              <li>Données d'analyse générées par nos outils</li>
+              {t.privacyCard1Items.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
           </PrivacyCard>
 
           <PrivacyCard
             number="02"
-            title="Utilisation de l'Intelligence Artificielle"
+            title={t.privacyCard2Title}
             delay={100}
             icon={
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -77,17 +71,13 @@ export function Privacy() {
               </svg>
             }
           >
-            Pour l'analyse des compétences et les suggestions personnalisées,
-            vos données sont transmises via des protocoles sécurisés.{" "}
-            <strong>
-              Vos documents ne sont jamais utilisés pour entraîner des modèles
-              d'IA tiers.
-            </strong>
+            {t.privacyCard2Text}{" "}
+            <strong>{t.privacyCard2Bold}</strong>
           </PrivacyCard>
 
           <PrivacyCard
             number="03"
-            title="Stockage et Sécurité"
+            title={t.privacyCard3Title}
             highlight
             delay={200}
             icon={
@@ -96,14 +86,12 @@ export function Privacy() {
               </svg>
             }
           >
-            Vos données sont hébergées sur des serveurs sécurisés. Nous
-            utilisons des politiques de sécurité strictes pour garantir que
-            vous seul avez accès à vos documents et à votre historique.
+            {t.privacyCard3Text}
           </PrivacyCard>
 
           <PrivacyCard
             number="04"
-            title="Vos Droits"
+            title={t.privacyCard4Title}
             highlight
             delay={300}
             icon={
@@ -112,10 +100,7 @@ export function Privacy() {
               </svg>
             }
           >
-            Conformément aux lois en vigueur, vous disposez d'un droit d'accès,
-            de rectification et de suppression de vos données. Vous pouvez
-            supprimer votre compte et toutes les données associées directement
-            depuis l'application.
+            {t.privacyCard4Text}
           </PrivacyCard>
         </div>
       </main>

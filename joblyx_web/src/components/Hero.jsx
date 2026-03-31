@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useLanguage } from "../i18n/useLanguage";
 
 export function Hero() {
   const [visible, setVisible] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setVisible(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -18,21 +20,17 @@ export function Hero() {
 
       <div className="hero__content">
         <div className="hero__text">
-          <span className="hero__badge">Disponible sur Android</span>
           <h1 className="hero__title">
-            Votre assistant de
-            <span className="hero__title--highlight"> recherche d'emploi</span>
+            {t.heroTitle1}
+            <span className="hero__title--highlight">{t.heroTitle2}</span>
           </h1>
-          <p className="hero__subtitle">
-            Joblyx vous aide à analyser le marché du travail, optimiser votre
-            CV et préparer vos entretiens grâce à l'intelligence artificielle.
-          </p>
+          <p className="hero__subtitle">{t.heroSubtitle}</p>
           <div className="hero__actions">
             <a href="#telecharger" className="hero__cta">
-              Télécharger gratuitement
+              {t.heroCta}
             </a>
             <a href="#fonctionnalites" className="hero__cta hero__cta--outline">
-              Découvrir
+              {t.heroDiscover}
             </a>
           </div>
         </div>
@@ -41,8 +39,8 @@ export function Hero() {
           <div className="hero__phone">
             <div className="hero__phone-camera" />
             <img
-              src="/assets/whatsapp/WhatsApp_Image.jpeg"
-              alt="Joblyx App"
+              src="/assets/images/presentation.jpeg"
+              alt={t.heroImgAlt}
               className="hero__phone-screen"
             />
             <div className="hero__phone-navbar">

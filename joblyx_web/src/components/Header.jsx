@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useLanguage } from "../i18n/useLanguage";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -13,30 +15,25 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On non-home pages, always show scrolled (white) header
   const showScrolled = scrolled || !isHome;
-
-  // Anchor links: on home page use #hash, on other pages use /#hash
   const sectionHref = (hash) => (isHome ? `#${hash}` : `/#${hash}`);
 
   return (
     <>
-      {/* Skip to content */}
       <a href="#main-content" className="skip-link">
-        Aller au contenu principal
+        {t.skipLink}
       </a>
 
       <header className={`header ${showScrolled ? "header--scrolled" : ""}`}>
         <div className="header__inner">
-          <Link to="/" className="logo_content" aria-label="Joblyx — Accueil">
+          <Link to="/" className="logo_content" aria-label="Joblyx">
             <span className="app_name">Joblyx</span>
           </Link>
 
-          {/* Hamburger button (mobile) */}
           <button
             className={`header__hamburger ${menuOpen ? "header__hamburger--open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
             <span />
@@ -46,32 +43,41 @@ export function Header() {
 
           <nav
             className={`nav_links ${menuOpen ? "nav_links--open" : ""}`}
-            aria-label="Navigation principale"
+            aria-label="Navigation"
           >
             <a
               href={sectionHref("a-propos")}
               className="nav_link"
               onClick={() => setMenuOpen(false)}
             >
-              À propos
+              {t.navAbout}
             </a>
             <a
               href={sectionHref("fonctionnalites")}
               className="nav_link"
               onClick={() => setMenuOpen(false)}
             >
-              Fonctionnalités
+              {t.navFeatures}
             </a>
             <a
               href={sectionHref("telecharger")}
               className="nav_link nav_link--cta"
               onClick={() => setMenuOpen(false)}
             >
-              Télécharger
+              {t.navDownload}
             </a>
+            <button
+              className="nav_link lang-toggle"
+              onClick={() => {
+                toggleLang();
+                setMenuOpen(false);
+              }}
+              aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
+            >
+              {lang === "fr" ? "EN" : "FR"}
+            </button>
           </nav>
 
-          {/* Mobile menu backdrop */}
           {menuOpen && (
             <div
               className="header__backdrop"

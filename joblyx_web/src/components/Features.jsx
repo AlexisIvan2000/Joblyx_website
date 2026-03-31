@@ -1,5 +1,5 @@
-import React from "react";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useLanguage } from "../i18n/useLanguage";
 
 function FeatureCard({ feature, index }) {
   const ref = useScrollAnimation("fade-up", index * 200);
@@ -19,28 +19,32 @@ function FeatureCard({ feature, index }) {
 
 export function Features() {
   const headerRef = useScrollAnimation("fade-up", 0);
+  const { t } = useLanguage();
 
   const features = [
     {
-      title: "Analyse du marché",
-      description:
-        "Entrez un titre de poste et une ville au Canada. Joblyx identifie les compétences les plus demandées à partir des offres d'emploi récentes.",
-      icon: "skills.svg",
-      tech: "Marché du travail",
+      title: t.feature1Title,
+      description: t.feature1Desc,
+      icon: "roadmap.svg",
+      tech: t.feature1Tag,
     },
     {
-      title: "Suggestions pour votre CV",
-      description:
-        "Téléchargez votre CV et collez une offre d'emploi. L'IA vous propose des pistes d'amélioration adaptées au poste visé.",
+      title: t.feature2Title,
+      description: t.feature2Desc,
       icon: "audit_cv.svg",
-      tech: "Optimisation CV",
+      tech: t.feature2Tag,
     },
     {
-      title: "Préparation d'entretien",
-      description:
-        "Recevez des questions probables, des réponses suggérées et des conseils personnalisés basés sur votre profil et l'offre ciblée.",
+      title: t.feature3Title,
+      description: t.feature3Desc,
       icon: "interview.svg",
-      tech: "Coaching IA",
+      tech: t.feature3Tag,
+    },
+    {
+      title: t.feature4Title,
+      description: t.feature4Desc,
+      icon: "tracking.svg",
+      tech: t.feature4Tag,
     },
   ];
 
@@ -48,10 +52,10 @@ export function Features() {
     <section id="fonctionnalites" className="features">
       <div className="features__container">
         <div ref={headerRef} className="features__header animate-on-scroll">
-          <span className="section__badge">Fonctionnalités</span>
+          <span className="section__badge">{t.featuresBadge}</span>
           <h2 className="section__title">
-            Des outils pour
-            <span className="text--teal"> chaque étape</span>
+            {t.featuresTitle1}
+            <span className="text--teal">{t.featuresTitle2}</span>
           </h2>
         </div>
         <div className="features__grid">
