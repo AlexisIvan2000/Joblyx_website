@@ -1,8 +1,8 @@
-# Joblyx - Site Web Vitrine
+# Joblyx - Showcase Website
 
-Site web vitrine de **Joblyx**, une application mobile d'aide a la recherche d'emploi disponible sur Android.
+Showcase website for **Joblyx**, a mobile job-search assistant app available on Android.
 
-## Prerequis
+## Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18+)
 - npm
@@ -13,63 +13,63 @@ Site web vitrine de **Joblyx**, une application mobile d'aide a la recherche d'e
 npm install
 ```
 
-## Developpement
+## Development
 
 ```bash
 npm run dev
 ```
 
-Le site est accessible sur `https://joblyx.com`.
+The site is available at `https://joblyx.com`.
 
-## Build de production
+## Production build
 
 ```bash
 npm run build
 ```
 
-Les fichiers sont generes dans le dossier `dist/`.
+Files are generated in the `dist/` folder.
 
-## Previsualiser le build
+## Preview the build
 
 ```bash
 npm run preview
 ```
 
-## Deploiement (Cloudflare Pages)
+## Deployment (Cloudflare Pages)
 
-1. Push le code sur GitHub
-2. Connecter le repo dans Cloudflare Pages
-3. Configuration :
-   - **Root directory** : `joblyx_web`
-   - **Build command** : `npm run build`
-   - **Build output** : `dist`
+1. Push the code to GitHub
+2. Connect the repo in Cloudflare Pages
+3. Configuration:
+   - **Root directory**: `joblyx_web`
+   - **Build command**: `npm run build`
+   - **Build output**: `dist`
 
-Le fichier `public/_redirects` gere le routing SPA.
+The `public/_redirects` file handles SPA routing.
 
-## Structure du projet
+## Project structure
 
 ```
 src/
-  components/    # Composants (Header, Hero, About, Features, Download, Footer)
+  components/    # Components (Header, Hero, About, Features, Download, Footer)
   screens/       # Pages (Home, Terms, Privacy, NotFound)
-  hooks/         # Hooks personnalises
+  hooks/         # Custom hooks
   App.jsx        # Routes
-  App.css        # Styles des composants
-  index.css      # Styles globaux et animations
+  App.css        # Component styles
+  index.css      # Global styles and animations
 public/
-  assets/        # Images et icones
-  _redirects     # Rewrite rules pour le SPA
+  assets/        # Images and icons
+  _redirects     # Rewrite rules for the SPA
 ```
 
 ## Routes
 
 | URL | Page |
 |-----|------|
-| `/` | Accueil |
-| `/conditions-utilisation` | Conditions generales d'utilisation |
-| `/politiques-confidentialite` | Politique de confidentialite |
+| `/` | Home |
+| `/conditions-utilisation` | Terms of use |
+| `/politiques-confidentialite` | Privacy policy |
 | `/*` | 404 |
 
-## Licence
+## License
 
-Proprietaire - (c) 2026 Joblyx. Tous droits reserves.
+Proprietary - (c) 2026 Joblyx. All rights reserved.
